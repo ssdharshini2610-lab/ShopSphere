@@ -5,9 +5,19 @@ from database import get_db_connection
 from decimal import Decimal
 from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
-app.secret_key = "shopsphere-development-secret"
-CORS(app, supports_credentials=True)
 
+app.secret_key = "shopsphere-development-secret"
+
+# Allow session cookies between GitHub Pages and Render
+app.config["SESSION_COOKIE_SAMESITE"] = "None"
+app.config["SESSION_COOKIE_SECURE"] = True
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+
+CORS(
+    app,
+    origins=["https://ssdharshini2610-lab.github.io"],
+    supports_credentials=True
+)
 
 @app.route("/")
 def home():
