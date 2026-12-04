@@ -3,6 +3,36 @@ const API_URL = "https://shopsphere-backend-a7ni.onrender.com/api";
 let products = [];
 let cart = [];
 
+function renderProducts(productArray) {
+    const productList = document.getElementById("product-list");
+
+    productList.innerHTML = "";
+
+    if (!productArray || productArray.length === 0) {
+        productList.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    productArray.forEach(product => {
+        const productCard = document.createElement("div");
+        productCard.className = "product-card";
+
+        productCard.innerHTML = `
+            <h3>${product.name}</h3>
+            <p>${product.description || ""}</p>
+            <p>Category: ${product.category || "Other"}</p>
+            <p>Price: ₹${Number(product.price).toFixed(2)}</p>
+            <p>Stock: ${product.stock}</p>
+            <button onclick="addToCart(${product.id})">
+                Add to Cart
+            </button>
+        `;
+
+        productList.appendChild(productCard);
+    });
+}
+
+
 
 async function displayProducts() {
     const productList = document.getElementById("product-list");
