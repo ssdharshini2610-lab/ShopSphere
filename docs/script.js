@@ -3,29 +3,27 @@ const API_URL = "https://shopsphere-backend-a7ni.onrender.com/api";
 let products = [];
 let cart = [];
 
-// DISPLAY PRODUCTS
-function renderProducts(productArray) {
+
+async function displayProducts() {
     const productList = document.getElementById("product-list");
 
-    if (productArray.length === 0) {
-        productList.innerHTML = "<p>No products found.</p>";
-        return;
-    }
+    try {
+        const response = await fetch(`${API_URL}/products`);
 
-    productList.innerHTML = productArray.map(product => `
-        <div class="product-card">
-            <div style="font-size:55px;">🛍️</div>
-            <h3>${product.name}</h3>
-            <p class="product-category">${product.category || "Other"}</p>
-            <p>${product.description || ""}</p>
-            <p>Price: ₹${product.price}</p>
-            <p>Stock: ${product.stock}</p>
-            <button onclick="addToCart(${product.id})">
-                Add to Cart
-            </button>
-        </div>
-    `).join("");
+        if (!response.ok) {
+            throw new Error("Unable to load products");
+        }
+
+        products = await response.json();
+        renderProducts(products);
+
+    } catch (error) {
+        console.error("Product loading error:", error);
+        productList.innerHTML = "<p>Unable to load products.</p>";
+    }
 }
+
+
 // FETCH PRODUCTS FROM JSON FILE
 async function displayProducts() {
     const productList = document.getElementById("product-list");
