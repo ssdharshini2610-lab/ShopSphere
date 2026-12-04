@@ -27,28 +27,25 @@ function renderProducts(productArray) {
         </div>
     `).join("");
 }
-
-// FETCH PRODUCTS FROM BACKEND
+// FETCH PRODUCTS FROM JSON FILE
 async function displayProducts() {
     const productList = document.getElementById("product-list");
 
     try {
-        const response = await fetch(`${API_URL}/products`);
+        const response = await fetch("./products.json");
 
         if (!response.ok) {
-            throw new Error("Unable to fetch products");
+            throw new Error("Unable to load products");
         }
 
         products = await response.json();
         renderProducts(products);
 
     } catch (error) {
-        productList.innerHTML =
-            "Unable to load products. Please check the backend.";
-        console.error(error);
+        console.error("Product loading error:", error);
+        productList.innerHTML = "<p>Unable to load products.</p>";
     }
 }
-
 // SEARCH PRODUCTS
 function filterProducts() {
     const searchText = document
