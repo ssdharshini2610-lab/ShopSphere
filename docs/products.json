@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "description": "High quality wireless headphones",
+    "price": 1499,
+    "stock": 18,
+    "category": "Electronics"
+  },
+  {
+    "id": 2,
+    "name": "Smart Watch",
+    "description": "Modern smart watch",
+    "price": 1999,
+    "stock": 12,
+    "category": "Electronics"
+  },
+  {
+    "id": 3,
+    "name": "Laptop Backpack",
+    "description": "Premium laptop backpack",
+    "price": 899,
+    "stock": 25,
+    "category": "Accessories"
+  },
+  {
+    "id": 4,
+    "name": "Running Shoes",
+    "description": "Comfortable running shoes",
+    "price": 1299,
+    "stock": 30,
+    "category": "Fashion"
+  },
+  {
+    "id": 5,
+    "name": "Smart Phone",
+    "description": "Latest smartphone",
+    "price": 12999,
+    "stock": 10,
+    "category": "Electronics"
+  },
+  {
+    "id": 6,
+    "name": "Digital Camera",
+    "description": "HD digital camera",
+    "price": 5999,
+    "stock": 8,
+    "category": "Electronics"
+  },
+  {
+    "id": 13,
+    "name": "Bluetooth Speaker",
+    "description": "Portable wireless speaker",
+    "price": 999,
+    "stock": 10,
+    "category": "Electronics"
+  },
+  {
+    "id": 14,
+    "name": "USB Keyboard",
+    "description": "Wireless USB keyboard",
+    "price": 799,
+    "stock": 15,
+    "category": "Accessories"
+  },
+  {
+    "id": 15,
+    "name": "Mouse",
+    "description": "Wireless computer mouse",
+    "price": 599,
+    "stock": 10,
+    "category": "Other"
+  }
+]
