@@ -24,12 +24,12 @@ async function displayProducts() {
 }
 
 
-// FETCH PRODUCTS FROM JSON FILE
+
 async function displayProducts() {
     const productList = document.getElementById("product-list");
 
     try {
-        const response = await fetch("./products.json");
+        const response = await fetch(`${API_URL}/products`);
 
         if (!response.ok) {
             throw new Error("Unable to load products");
@@ -43,6 +43,7 @@ async function displayProducts() {
         productList.innerHTML = "<p>Unable to load products.</p>";
     }
 }
+
 // SEARCH PRODUCTS
 function filterProducts() {
     const searchText = document
